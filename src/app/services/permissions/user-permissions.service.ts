@@ -76,12 +76,17 @@ export class UserPermissionsService {
               (x) => x.teamId == teamId
             );
 
-            teamPermissions = this.toTeamPermissions(
-              teamPermissionClaim.permissionValues
-            );
-            viewPermissions = this.toViewPermissions(
-              teamPermissionClaim.permissionValues
-            );
+            if (teamPermissionClaim) {
+              teamPermissions = this.toTeamPermissions(
+                teamPermissionClaim.permissionValues
+              );
+              viewPermissions = this.toViewPermissions(
+                teamPermissionClaim.permissionValues
+              );
+            } else {
+              teamPermissions = [];
+              viewPermissions = [];
+            }
           } else {
             const permissions = teamPermissionClaims.flatMap(
               (x) => x.permissionValues
