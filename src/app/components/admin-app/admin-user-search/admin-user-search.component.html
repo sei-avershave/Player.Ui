@@ -78,6 +78,24 @@ Released under a MIT (SEI)-style license. See LICENSE.md in the project root for
         </mat-cell>
       </ng-container>
 
+      <ng-container matColumnDef="actions">
+        <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+        <mat-cell *matCellDef="let element">
+          <button
+            *ngIf="canManageUsers$ | async"
+            mat-icon-button
+            color="warn"
+            (click)="deleteUser(element)"
+            title="Delete User"
+          >
+            <mat-icon
+              style="transform: scale(0.85)"
+              svgIcon="ic_delete"
+            ></mat-icon>
+          </button>
+        </mat-cell>
+      </ng-container>
+
       <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
       <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
     </mat-table>

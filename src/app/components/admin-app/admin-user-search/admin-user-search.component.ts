@@ -8,8 +8,15 @@ import {
 } from '@angular/material/legacy-paginator';
 import { MatSort, MatSortable } from '@angular/material/sort';
 import { MatLegacyTableDataSource as MatTableDataSource } from '@angular/material/legacy-table';
-import { User, UserService, RoleService } from '../../../generated/player-api';
+import {
+  User,
+  UserService,
+  RoleService,
+  SystemPermission,
+} from '../../../generated/player-api';
 import { RolesService } from '../../../services/roles/roles.service';
+import { DialogService } from '../../../services/dialog/dialog.service';
+import { UserPermissionsService } from '../../../services/permissions/user-permissions.service';
 
 export interface Action {
   Value: string;
@@ -22,7 +29,7 @@ export interface Action {
   styleUrls: ['./admin-user-search.component.scss'],
 })
 export class AdminUserSearchComponent implements OnInit, AfterViewInit {
-  public displayedColumns: string[] = ['name', 'roleName'];
+  public displayedColumns: string[] = ['name', 'roleName', 'actions'];
   public filterString: string;
 
   public editUserText = 'Edit User';
@@ -36,12 +43,18 @@ export class AdminUserSearchComponent implements OnInit, AfterViewInit {
   public uploadProgress = 0;
   public isLoading: boolean;
 
+  public canManageUsers$ = this.userPermissionsService.hasPermission(
+    SystemPermission.ManageUsers
+  );
+
   @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
   @ViewChild(MatSort, { static: true }) sort: MatSort;
 
   constructor(
     private userService: UserService,
-    private rolesService: RolesService
+    private rolesService: RolesService,
+    private dialogService: DialogService,
+    private userPermissionsService: UserPermissionsService
   ) {}
 
   /**
@@ -108,5 +121,29 @@ export class AdminUserSearchComponent implements OnInit, AfterViewInit {
       this.userDataSource.data = users;
       this.isLoading = false;
     });
+  }
+
+  /**
+   * Deletes a user after confirmation
+   * @param user The user to delete
+   */
+  deleteUser(user: User) {
+    this.dialogService
+      .confirm(
+        'Delete User',
+        `Are you sure you want to delete user "${user.name || user.id}"?`
+      )
+      .subscribe((result) => {
+        if (result && result.confirm) {
+          this.userService.deleteUser(user.id).subscribe({
+            next: () => {
+              this.refreshUsers();
+            },
+            error: (error) => {
+              console.error('Error deleting user:', error);
+            },
+          });
+        }
+      });
   }
 }
