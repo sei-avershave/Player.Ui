@@ -59,11 +59,10 @@ export class TeamUserApp {
 })
 export class AdminViewEditComponent implements OnInit {
   @Output() editComplete = new EventEmitter<string>();
-  @ViewChild(ViewApplicationsSelectComponent)
+  @ViewChild(ViewApplicationsSelectComponent, { static: false })
   viewApplicationsSelectComponent: ViewApplicationsSelectComponent;
-  @ViewChild(AdminViewEditComponent) child;
-  @ViewChild('stepper') stepper: MatStepper;
-  @ViewChild(EditFileDialogComponent)
+  @ViewChild('stepper', { static: false }) stepper: MatStepper;
+  @ViewChild(EditFileDialogComponent, { static: false })
   editFileComponent: EditFileDialogComponent;
 
   public viewNameFormControl = new UntypedFormControl('', [

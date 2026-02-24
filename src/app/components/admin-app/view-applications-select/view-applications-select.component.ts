@@ -24,7 +24,6 @@ import { ErrorStateMatcher } from '@angular/material/core';
 })
 export class ViewApplicationsSelectComponent implements OnInit {
   @Input() view: View;
-  @ViewChild(ViewApplicationsSelectComponent) child;
 
   public nameFormControl = new UntypedFormControl('', [
     Validators.required,
