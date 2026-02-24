@@ -4,8 +4,9 @@ Copyright 2021 Carnegie Mellon University. All Rights Reserved.
 */
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { AdminAppTemplateExportComponent } from './admin-app-template-export.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('AdminAppTemplateExportComponent', () => {
   let component: AdminAppTemplateExportComponent;
@@ -13,7 +14,9 @@ describe('AdminAppTemplateExportComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [AdminAppTemplateExportComponent]
+      declarations: [AdminAppTemplateExportComponent],
+      imports: [HttpClientTestingModule],
+      schemas: [NO_ERRORS_SCHEMA],
     });
     fixture = TestBed.createComponent(AdminAppTemplateExportComponent);
     component = fixture.componentInstance;

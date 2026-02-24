@@ -2,13 +2,20 @@
 // Released under a MIT (SEI)-style license. See LICENSE.md in the project root for license information.
 
 import { TestBed, inject } from '@angular/core/testing';
-
 import { SystemMessageService } from './system-message.service';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { MatBottomSheet } from '@angular/material/bottom-sheet';
 
 describe('SystemMessageService', () => {
   beforeEach(() => {
+    const mockBottomSheet = jasmine.createSpyObj('MatBottomSheet', ['open']);
+
     TestBed.configureTestingModule({
-      providers: [SystemMessageService],
+      imports: [HttpClientTestingModule],
+      providers: [
+        SystemMessageService,
+        { provide: MatBottomSheet, useValue: mockBottomSheet },
+      ],
     });
   });
 

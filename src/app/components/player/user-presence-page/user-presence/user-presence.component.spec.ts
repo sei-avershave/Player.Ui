@@ -4,8 +4,9 @@ Copyright 2021 Carnegie Mellon University. All Rights Reserved.
 */
 
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { UserPresenceComponent } from './user-presence.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('UserPresenceComponent', () => {
   let component: UserPresenceComponent;
@@ -13,9 +14,10 @@ describe('UserPresenceComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ UserPresenceComponent ]
-    })
-    .compileComponents();
+      declarations: [UserPresenceComponent],
+      imports: [HttpClientTestingModule],
+      schemas: [NO_ERRORS_SCHEMA],
+    }).compileComponents();
   });
 
   beforeEach(() => {

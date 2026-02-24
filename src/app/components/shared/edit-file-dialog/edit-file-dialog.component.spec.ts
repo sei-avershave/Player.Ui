@@ -9,20 +9,21 @@ DM20-0181
 */
 
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
-
 import { EditFileDialogComponent } from './edit-file-dialog.component';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 describe('EditFileComponent', () => {
   let component: EditFileDialogComponent;
   let fixture: ComponentFixture<EditFileDialogComponent>;
 
-  beforeEach(
-    waitForAsync(() => {
-      TestBed.configureTestingModule({
-        declarations: [EditFileDialogComponent],
-      }).compileComponents();
-    })
-  );
+  beforeEach(waitForAsync(() => {
+    TestBed.configureTestingModule({
+      declarations: [EditFileDialogComponent],
+      imports: [HttpClientTestingModule],
+      schemas: [NO_ERRORS_SCHEMA],
+    }).compileComponents();
+  }));
 
   beforeEach(() => {
     fixture = TestBed.createComponent(EditFileDialogComponent);
